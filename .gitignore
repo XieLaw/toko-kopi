@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+koneksi.production.php
 vendor/
 node_modules/
 *.log

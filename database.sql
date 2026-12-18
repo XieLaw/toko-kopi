@@ -1,8 +1,3 @@
-CREATE DATABASE IF NOT EXISTS db_toko_kopi
-    CHARACTER SET utf8mb4
-    COLLATE utf8mb4_unicode_ci;
-USE db_toko_kopi;
-
 CREATE TABLE IF NOT EXISTS users (
     id INT NOT NULL AUTO_INCREMENT,
     nama VARCHAR(100) NOT NULL,
