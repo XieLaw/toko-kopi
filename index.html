@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Sangrai - Biji Kopi Pilihan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="auth-gate" class="auth-gate">
+        <div class="auth-gate-card">
+            <a href="#" class="logo auth-gate-logo">Ruang Sangrai</a>
+            <p class="auth-gate-description">Masuk atau buat akun untuk melanjutkan ke toko.</p>
+            <div id="account-message" class="account-message" role="status" aria-live="polite"></div>
+            <div id="account-forms" class="account-forms">
+                <form id="form-login" class="form-box account-form" onsubmit="masukAkun(event)">
+                    <h2>Masuk</h2>
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Masuk</button>
+                    <p class="account-switch">Belum punya akun? <button type="button" class="text-button" onclick="tampilkanFormAkun('register')">Buat akun</button></p>
+                </form>
+
+                <form id="form-register" class="form-box account-form" onsubmit="daftarAkun(event)" hidden>
+                    <h2>Buat Akun</h2>
+                    <div class="form-group">
+                        <label for="register-nama">Nama</label>
+                        <input type="text" id="register-nama" required maxlength="100" autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" required minlength="3" maxlength="30" autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password (minimal 8 karakter)</label>
+                        <input type="password" id="register-password" required minlength="8" autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Daftar</button>
+                    <p class="account-switch">Sudah punya akun? <button type="button" class="text-button" onclick="tampilkanFormAkun('login')">Masuk</button></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="app-shell" hidden>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#beranda" class="logo" onclick="tampilkanHalaman('beranda')">Ruang Sangrai</a>
+            <nav class="nav-links">
+                <a href="#beranda" class="nav-item active" data-target="beranda">Beranda</a>
+                <a href="#katalog-biji" class="nav-item" data-target="beranda" id="nav-produk">Biji Kopi</a>
+                <a href="#tentang" class="nav-item" data-target="tentang">Tentang Kami</a>
+                <a href="#keranjang" class="nav-item" data-target="keranjang">Keranjang & Pesanan <span id="badge-keranjang" class="badge">0</span></a>
+                <a href="#kontak" class="nav-item" data-target="kontak">Kontak</a>
+                <button type="button" class="nav-item admin-nav-button" id="nav-admin" onclick="bukaPanelAdmin()" hidden>Panel Admin</button>
+                <a href="#akun" class="nav-item" data-target="akun" id="nav-akun">Akun</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. HALAMAN BERANDA -->
+        <section id="beranda" class="page-section active">
+            <div class="hero">
+                <h1>Ruang Sangrai</h1>
+                <p>Sangrai segar untuk seduhan rumah</p>
+                <button class="btn-primary" onclick="scrollKeKatalog()">Jelajahi Biji Kopi</button>
+            </div>
+
+            <div id="katalog-biji" class="coffee-catalog">
+                <div class="header-flex">
+                    <div>
+                        <h2>Biji Kopi Pilihan</h2>
+                        <p class="catalog-intro">Pilih karakter rasa yang paling cocok untuk seduhanmu. Semua kemasan berisi 500 gram.</p>
+                    </div>
+                    <div class="filter-bar">
+                        <select id="filter-jenis" onchange="filterProduk()" aria-label="Filter jenis kopi">
+                            <option value="Semua">Semua Jenis</option>
+                            <option value="Arabika">Arabika</option>
+                            <option value="Robusta">Robusta</option>
+                        </select>
+                        <select id="filter-roasting" onchange="filterProduk()" aria-label="Filter tingkat sangrai">
+                            <option value="Semua">Semua Roasting</option>
+                            <option value="Light">Light Roast</option>
+                            <option value="Medium">Medium Roast</option>
+                            <option value="Dark">Dark Roast</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="grid-produk" class="product-grid">
+                    <!-- Diisi otomatis oleh JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN TENTANG KAMI -->
+        <section id="tentang" class="page-section">
+            <h1>Tentang Kami</h1>
+            <div class="about-grid">
+                <div class="photo-box large-box">
+                    <span>Foto Toko / Proses Sangrai</span>
+                </div>
+                <div class="about-text">
+                    <p>Kami menjual biji kopi pilihan langsung dari petani lokal di berbagai daerah Nusantara seperti Gayo, Lampung, Toraja, Flores, Kintamani, hingga Temanggung.</p>
+                    <br>
+                    <p>Setiap biji disangrai segar (fresh roast) sesuai profil terbaiknya dan dikemas rapat agar aroma serta cita rasanya tetap terjaga sampai ke tanganmu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HALAMAN KERANJANG & PESANAN -->
+        <section id="keranjang" class="page-section">
+            <h1>Keranjang & Pesanan</h1>
+            
+            <div class="cart-wrapper">
+                <div id="daftar-keranjang" class="cart-list">
+                    <!-- Item keranjang dirender oleh JS -->
+                </div>
+
+                <div class="cart-total-row">
+                    <span>Total</span>
+                    <span id="total-harga">Rp 0</span>
+                </div>
+
+                <form id="form-pesanan" class="form-box" onsubmit="kirimPesanan(event)">
+                    <div class="form-group">
+                        <label for="nama">Nama</label>
+                        <input type="text" id="nama" required placeholder="Masukkan nama lengkap penerima">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alamat">Alamat</label>
+                        <input type="text" id="alamat" required placeholder="Masukkan alamat lengkap pengiriman">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp">Nomor WhatsApp</label>
+                        <input type="tel" id="whatsapp" required placeholder="Contoh: 081234567890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="metode">Metode Pembayaran</label>
+                        <select id="metode">
+                            <option value="Transfer Bank">Transfer Bank (BCA / Mandiri)</option>
+                            <option value="QRIS">QRIS</option>
+                            <option value="COD">COD (Bayar di Tempat)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">Pesan Sekarang</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN KONTAK -->
+        <section id="kontak" class="page-section">
+            <h1>Kontak</h1>
+            
+            <div class="contact-wrapper">
+                <form id="form-kontak" class="form-box" onsubmit="kirimPesanKontak(event)">
+                    <div class="form-group">
+                        <label for="kontak-nama">Nama</label>
+                        <input type="text" id="kontak-nama" required placeholder="Nama kamu">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kontak-pesan">Pesan</label>
+                        <textarea id="kontak-pesan" rows="5" required placeholder="Tulis pertanyaan atau pesanmu di sini..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-full">Kirim Pesan</button>
+                </form>
+
+                <div class="contact-info">
+                    <p><strong>WhatsApp:</strong> 08xx-xxxx-xxxx</p>
+                    <p><strong>Instagram:</strong> @ruangsangrai</p>
+                    <p><strong>Alamat:</strong> Jl. Contoh No. 1, Jakarta</p>
+                    <p><strong>Jam Layanan:</strong> Senin - Sabtu (08.00 - 20.00 WIB)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. HALAMAN AKUN -->
+        <section id="akun" class="page-section">
+            <h1>Akun</h1>
+
+            <div id="account-profile" class="form-box account-profile" hidden>
+                <p id="account-welcome"></p>
+                <button type="button" class="btn-primary" id="account-admin-open" onclick="bukaPanelAdmin()" hidden>Panel Admin</button>
+                <button type="button" class="btn-primary" onclick="keluarAkun()">Keluar</button>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="admin-panel-modal" class="admin-modal" hidden>
+        <div class="admin-modal-backdrop" onclick="tutupPanelAdmin()"></div>
+        <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-panel-title">
+            <header class="admin-panel-header">
+                <div>
+                    <p class="eyebrow">RUANG SANGRAI</p>
+                    <h2 id="admin-panel-title">Panel Admin</h2>
+                </div>
+                <button type="button" class="admin-close-button" onclick="tutupPanelAdmin()" aria-label="Tutup panel admin">&times;</button>
+            </header>
+            <div class="admin-panel-content">
+                <section class="admin-section">
+                    <div class="admin-section-heading">
+                        <div>
+                            <h3>Pesanan Masuk</h3>
+                            <p>Daftar pesanan pelanggan terbaru.</p>
+                        </div>
+                        <button type="button" class="btn-secondary" onclick="muatPesananAdmin()">Muat ulang</button>
+                    </div>
+                    <div id="admin-orders-list" class="admin-orders-list">Memuat pesanan...</div>
+                </section>
+                <section class="admin-section">
+                    <div class="admin-section-heading">
+                        <div>
+                            <h3>Stok Biji Kopi</h3>
+                            <p>Atur stok dalam satuan kemasan 500 gram.</p>
+                        </div>
+                    </div>
+                    <div id="admin-stock-message" class="admin-stock-message" role="status" aria-live="polite"></div>
+                    <div id="admin-products-list" class="admin-products-list">Memuat produk...</div>
+                </section>
+            </div>
+        </section>
+    </div>
+    </div>
+
+    <!-- Notifikasi Toast sederhana -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

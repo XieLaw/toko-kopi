@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e7d19f"/><stop offset="1" stop-color="#87906a"/></linearGradient>
+    <linearGradient id="bean" x2="1" y2="1"><stop stop-color="#80603b"/><stop offset="1" stop-color="#31251a"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="510" cy="92" r="98" fill="#fff8dc" opacity=".2"/>
+  <path d="M225 126c34-43 99-26 126 22 31 54 11 133-33 171-40 35-96 14-120-37-25-54-12-119 27-156Z" fill="url(#bean)"/>
+  <path d="M273 150c-20 48-23 111 13 154" fill="none" stroke="#d6b77d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M347 155c30-36 83-22 104 18 25 43 9 105-26 136-32 28-77 11-97-30-20-44-10-96 19-124Z" fill="#5b4528"/>
+  <path d="M386 174c-16 39-18 88 10 123" fill="none" stroke="#b89a65" stroke-width="9" stroke-linecap="round"/>
+  <text x="42" y="318" fill="#fff8ef" font-family="Arial,sans-serif" font-size="30" font-weight="700">ARABIKA KINTAMANI</text>
+  <text x="44" y="350" fill="#fff8ef" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">BALI · LIGHT ROAST</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e7c7a6"/><stop offset="1" stop-color="#a96c4b"/></linearGradient>
+    <linearGradient id="bean" x2="1" y2="1"><stop stop-color="#8d5734"/><stop offset="1" stop-color="#3c251a"/></linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bg)"/>
+  <circle cx="530" cy="120" r="95" fill="#fff5df" opacity=".14"/>
+  <path d="M226 130c34-43 98-26 126 22 30 54 11 132-33 170-40 35-96 14-120-37-25-54-12-118 27-155Z" fill="url(#bean)"/>
+  <path d="M273 153c-19 48-22 111 13 153" fill="none" stroke="#d5aa80" stroke-width="12" stroke-linecap="round"/>
+  <path d="M348 158c29-36 82-22 103 18 24 43 9 105-26 135-32 28-77 11-97-30-20-44-10-96 20-123Z" fill="#67412a"/>
+  <path d="M386 176c-16 39-18 87 10 122" fill="none" stroke="#c39369" stroke-width="9" stroke-linecap="round"/>
+  <text x="42" y="318" fill="#fff8ef" font-family="Arial,sans-serif" font-size="30" font-weight="700">ARABIKA FLORES</text>
+  <text x="44" y="350" fill="#fff8ef" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">BAJAWA · LIGHT ROAST</text>
+</svg>
